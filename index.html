@@ -27,7 +27,6 @@ header{text-align:center;margin:25px 0 35px}
  display:grid;place-items:center;margin:auto;
  background:linear-gradient(145deg,#fff,#aaa);
  color:#111;font-size:27px;font-weight:bold;
- box-shadow:0 0 35px #ffffff25;
 }
 
 h1{font-size:27px;letter-spacing:1px;margin:17px 0 8px}
@@ -85,7 +84,6 @@ button{
 .stage{
  position:relative;
  width:100%;
- margin-top:12px;
  overflow:hidden;
  border-radius:16px;
  background:#000;
@@ -98,27 +96,50 @@ video{
  background:#000;
 }
 
-#selection{
+.overlay{
  position:absolute;
- border:2px solid white;
- background:#ffffff20;
- box-shadow:0 0 0 999px #0005;
- display:none;
+ inset:0;
+ z-index:5;
+ pointer-events:none;
  touch-action:none;
- cursor:move;
- min-width:5px;
- min-height:5px;
 }
 
-#selection:after{
- content:"";
+.overlay.active{
+ pointer-events:auto;
+}
+
+.selection{
  position:absolute;
- right:-7px;
- bottom:-7px;
- width:14px;
- height:14px;
- background:white;
+ border:2px solid #fff;
+ background:#ffffff18;
+ box-shadow:0 0 0 999px #00065;
+ display:none;
+ min-width:20px;
+ min-height:20px;
+ touch-action:none;
+}
+
+.handle{
+ position:absolute;
+ width:24px;
+ height:24px;
+ border:3px solid #111;
+ background:#fff;
  border-radius:50%;
+ touch-action:none;
+ box-shadow:0 0 10px #0009;
+}
+
+.tl{left:-12px;top:-12px}
+.tr{right:-12px;top:-12px}
+.bl{left:-12px;bottom:-12px}
+.br{right:-12px;bottom:-12px}
+
+.center{
+ position:absolute;
+ inset:22px;
+ cursor:move;
+ touch-action:none;
 }
 
 .hint{
@@ -164,12 +185,8 @@ footer{
   <p>MP4 · MOV · WEBM</p>
  </label>
 
- <input
-  id="videoInput"
-  type="file"
-  accept="video/mp4,video/webm,video/quicktime,video/*"
-  hidden
- >
+ <input id="videoInput" type="file"
+ accept="video/mp4,video/webm,video/quicktime,video/*" hidden>
 
  <section class="preview" id="preview">
 
@@ -179,20 +196,37 @@ footer{
 
   <div class="stage" id="stage">
 
-   <video id="video" controls playsinline preload="metadata"></video>
+   <video id="video" controls playsinline></video>
 
-   <div id="selection"></div>
+   <div class="overlay" id="overlay">
+
+    <div class="selection" id="selection">
+
+     <div class="center" data-action="move"></div>
+
+     <div class="handle tl" data-action="tl"></div>
+     <div class="handle tr" data-action="tr"></div>
+     <div class="handle bl" data-action="bl"></div>
+     <div class="handle br" data-action="br"></div>
+
+    </div>
+
+   </div>
 
   </div>
 
-  <div class="hint">
-   First press SELECT WATERMARK AREA.
-   Then drag on the video to mark the watermark.
-   You can move the selected area.
+  <div class="hint" id="hint">
+   Select the watermark area. Drag to draw a box.
+   Move the center to reposition it and drag the corners
+   to resize it.
   </div>
 
   <button class="secondary" id="selectBtn">
    SELECT WATERMARK AREA
+  </button>
+
+  <button class="secondary" id="finishBtn" style="display:none">
+   FINISH SELECTION ✓
   </button>
 
   <button class="primary" id="processBtn">
@@ -209,209 +243,296 @@ footer{
 
 <script>
 
-const input = document.getElementById('videoInput');
-const video = document.getElementById('video');
-const preview = document.getElementById('preview');
-const stage = document.getElementById('stage');
-const selection = document.getElementById('selection');
-const status = document.getElementById('status');
+const input=document.getElementById('videoInput');
+const video=document.getElementById('video');
+const preview=document.getElementById('preview');
+const stage=document.getElementById('stage');
+const overlay=document.getElementById('overlay');
+const selection=document.getElementById('selection');
+const status=document.getElementById('status');
 
-let videoURL = null;
-let selecting = false;
-let drawing = false;
-let moving = false;
-let startX = 0;
-let startY = 0;
-let original = null;
+const selectBtn=document.getElementById('selectBtn');
+const finishBtn=document.getElementById('finishBtn');
+const processBtn=document.getElementById('processBtn');
 
-input.addEventListener('change', () => {
+let videoURL=null;
+let selecting=false;
+let mode=null;
+let start=null;
+let initial=null;
+let selected=false;
 
- const file = input.files[0];
+let rect={
+ x:0.25,
+ y:0.25,
+ w:0.40,
+ h:0.25
+};
 
- if (!file) return;
+function updateSelection(){
 
- if (!file.type.startsWith('video/')) {
-  status.textContent = 'Please select a valid video.';
-  return;
- }
+ selection.style.display=selected?'block':'none';
 
- if (videoURL) {
-  URL.revokeObjectURL(videoURL);
- }
+ selection.style.left=(rect.x*100)+'%';
+ selection.style.top=(rect.y*100)+'%';
+ selection.style.width=(rect.w*100)+'%';
+ selection.style.height=(rect.h*100)+'%';
 
- videoURL = URL.createObjectURL(file);
+}
 
- video.pause();
- video.removeAttribute('src');
- video.load();
+function getPoint(e){
 
- video.src = videoURL;
-
- preview.style.display = 'block';
- selection.style.display = 'none';
- selecting = false;
-
- status.textContent = 'Loading video...';
-
- video.onloadedmetadata = () => {
-  status.textContent = 'Video loaded successfully.';
- };
-
- video.onerror = () => {
-  status.textContent = 'Cannot play this video format. Try MP4.';
- };
-
-});
-
-function point(e) {
-
- const r = video.getBoundingClientRect();
+ const r=overlay.getBoundingClientRect();
 
  return {
-  x: Math.max(0, Math.min(e.clientX-r.left, r.width)),
-  y: Math.max(0, Math.min(e.clientY-r.top, r.height)),
-  width: r.width,
-  height: r.height
+  x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
+  y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))
  };
 
 }
 
-document.getElementById('selectBtn').onclick = () => {
+function activateSelection(){
 
- if (!video.src || !video.videoWidth) {
-  status.textContent = 'Please load a video first.';
+ selecting=true;
+ overlay.classList.add('active');
+
+ selectBtn.style.display='none';
+ finishBtn.style.display='block';
+
+ video.pause();
+
+ status.textContent='Drag on the video to draw your selection.';
+
+}
+
+function finishSelection(){
+
+ selecting=false;
+ overlay.classList.remove('active');
+
+ selectBtn.style.display='block';
+ finishBtn.style.display='none';
+
+ status.textContent=selected
+  ?'Selection saved. You can continue.'
+  :'No area selected.';
+
+}
+
+input.addEventListener('change',()=>{
+
+ const file=input.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith('video/')){
+  status.textContent='Invalid video file.';
   return;
  }
 
- selecting = true;
- selection.style.display = 'none';
+ if(videoURL)URL.revokeObjectURL(videoURL);
 
- status.textContent = 'Drag on the video to select the watermark.';
+ videoURL=URL.createObjectURL(file);
+
+ video.src=videoURL;
+
+ preview.style.display='block';
+
+ selecting=false;
+ selected=false;
+ mode=null;
+
+ selection.style.display='none';
+ overlay.classList.remove('active');
+
+ selectBtn.style.display='block';
+ finishBtn.style.display='none';
+
+ status.textContent='Loading video...';
+
+ video.onloadedmetadata=()=>{
+  status.textContent='Video loaded successfully.';
+ };
+
+ video.onerror=()=>{
+  status.textContent='Cannot play this video. Try MP4.';
+ };
+
+});
+
+selectBtn.onclick=()=>{
+
+ if(!video.videoWidth){
+  status.textContent='Please select a video first.';
+  return;
+ }
+
+ activateSelection();
 
 };
 
-stage.addEventListener('pointerdown', e => {
+finishBtn.onclick=finishSelection;
 
- if (!selecting || moving) return;
- if (e.target === selection) return;
- if (e.target !== video) return;
+overlay.addEventListener('pointerdown',e=>{
 
- e.preventDefault();
-
- const p = point(e);
-
- drawing = true;
-
- startX = p.x;
- startY = p.y;
-
- selection.style.left = startX + 'px';
- selection.style.top = startY + 'px';
- selection.style.width = '1px';
- selection.style.height = '1px';
- selection.style.display = 'block';
-
- stage.setPointerCapture(e.pointerId);
-
-});
-
-stage.addEventListener('pointermove', e => {
-
- if (!drawing) return;
-
- const p = point(e);
-
- selection.style.left = Math.min(startX,p.x) + 'px';
- selection.style.top = Math.min(startY,p.y) + 'px';
-
- selection.style.width = Math.abs(p.x-startX) + 'px';
- selection.style.height = Math.abs(p.y-startY) + 'px';
-
-});
-
-stage.addEventListener('pointerup', () => {
- drawing = false;
-});
-
-stage.addEventListener('pointercancel', () => {
- drawing = false;
-});
-
-selection.addEventListener('pointerdown', e => {
-
- if (drawing) return;
-
- moving = true;
+ if(!selecting)return;
 
  e.preventDefault();
- e.stopPropagation();
 
- startX = e.clientX;
- startY = e.clientY;
+ const p=getPoint(e);
 
- original = {
-  left: selection.offsetLeft,
-  top: selection.offsetTop
- };
+ const action=e.target.dataset.action;
 
- selection.setPointerCapture(e.pointerId);
+ if(action==='move'){
+
+  mode='move';
+
+  initial={...rect};
+
+  start=p;
+
+ }else if(action){
+
+  mode=action;
+
+  initial={...rect};
+
+  start=p;
+
+ }else{
+
+  mode='draw';
+
+  selected=true;
+
+  start=p;
+
+  rect={
+   x:p.x,
+   y:p.y,
+   w:0,
+   h:0
+  };
+
+ }
+
+ overlay.setPointerCapture(e.pointerId);
+
+ updateSelection();
 
 });
 
-selection.addEventListener('pointermove', e => {
+overlay.addEventListener('pointermove',e=>{
 
- if (!moving) return;
+ if(!selecting || !mode)return;
 
- const r = video.getBoundingClientRect();
+ const p=getPoint(e);
 
- const dx = e.clientX-startX;
- const dy = e.clientY-startY;
+ const dx=p.x-start.x;
+ const dy=p.y-start.y;
 
- selection.style.left =
-  Math.max(0,Math.min(r.width-selection.offsetWidth,original.left+dx))+'px';
+ if(mode==='draw'){
 
- selection.style.top =
-  Math.max(0,Math.min(r.height-selection.offsetHeight,original.top+dy))+'px';
+  rect.x=Math.min(start.x,p.x);
+  rect.y=Math.min(start.y,p.y);
+
+  rect.w=Math.abs(dx);
+  rect.h=Math.abs(dy);
+
+ }
+
+ if(mode==='move'){
+
+  rect.x=Math.max(0,Math.min(1-initial.w,initial.x+dx));
+  rect.y=Math.max(0,Math.min(1-initial.h,initial.y+dy));
+
+ }
+
+ if(mode==='br'){
+
+  rect.w=Math.max(0.02,Math.min(1-initial.x,initial.w+dx));
+  rect.h=Math.max(0.02,Math.min(1-initial.y,initial.h+dy));
+
+ }
+
+ if(mode==='tl'){
+
+  const right=initial.x+initial.w;
+  const bottom=initial.y+initial.h;
+
+  rect.x=Math.max(0,Math.min(right-0.02,initial.x+dx));
+  rect.y=Math.max(0,Math.min(bottom-0.02,initial.y+dy));
+
+  rect.w=right-rect.x;
+  rect.h=bottom-rect.y;
+
+ }
+
+ if(mode==='tr'){
+
+  const bottom=initial.y+initial.h;
+
+  rect.y=Math.max(0,Math.min(bottom-0.02,initial.y+dy));
+  rect.w=Math.max(0.02,Math.min(1-initial.x,initial.w+dx));
+  rect.h=bottom-rect.y;
+
+ }
+
+ if(mode==='bl'){
+
+  const right=initial.x+initial.w;
+
+  rect.x=Math.max(0,Math.min(right-0.02,initial.x+dx));
+  rect.w=right-rect.x;
+
+  rect.h=Math.max(0.02,Math.min(1-initial.y,initial.h+dy));
+
+ }
+
+ updateSelection();
 
 });
 
-selection.addEventListener('pointerup', () => {
- moving = false;
-});
+function stopAction(){
+ mode=null;
+}
 
-selection.addEventListener('pointercancel', () => {
- moving = false;
-});
+overlay.addEventListener('pointerup',stopAction);
+overlay.addEventListener('pointercancel',stopAction);
 
-document.getElementById('processBtn').onclick = () => {
+processBtn.onclick=()=>{
 
- if (!video.videoWidth) {
-  status.textContent = 'Please select a video first.';
+ if(!video.videoWidth){
+  status.textContent='Please select a video first.';
   return;
  }
 
- if (selection.style.display === 'none') {
-  status.textContent = 'Please select the watermark area.';
+ if(selecting){
+  status.textContent='Finish selection first.';
   return;
  }
 
- const r = video.getBoundingClientRect();
+ if(!selected || rect.w<0.01 || rect.h<0.01){
+  status.textContent='Please select a watermark area.';
+  return;
+ }
 
- const data = {
-  x: selection.offsetLeft/r.width,
-  y: selection.offsetTop/r.height,
-  width: selection.offsetWidth/r.width,
-  height: selection.offsetHeight/r.height
+ const data={
+  x:rect.x,
+  y:rect.y,
+  width:rect.w,
+  height:rect.h
  };
 
  sessionStorage.setItem('watermarkArea',JSON.stringify(data));
 
- status.textContent = 'Area saved successfully. Video processing is not connected yet.';
+ status.textContent=
+  'Area saved successfully. Video processing is not connected yet.';
 
 };
 
-window.addEventListener('beforeunload', () => {
- if (videoURL) URL.revokeObjectURL(videoURL);
+window.addEventListener('beforeunload',()=>{
+ if(videoURL)URL.revokeObjectURL(videoURL);
 });
 
 </script>
