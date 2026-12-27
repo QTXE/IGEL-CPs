@@ -212,5 +212,55 @@ document.getElementById('processBtn').onclick=()=>{
 };
 </script> 
 <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+</script>
+<script>
+const { FFmpeg } = FFmpegWASM;
+const ffmpeg = new FFmpeg();
+
+let ffmpegReady = false;
+
+async function toBlobURL(url, type) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Download failed');
+  const data = await response.arrayBuffer();
+  return URL.createObjectURL(new Blob([data], { type }));
+}
+
+document.getElementById('processBtn')
+  .addEventListener('click', async () => {
+    if (ffmpegReady) return;
+
+    try {
+      status.textContent = 'Loading FFmpeg...';
+
+      const base = 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd';
+
+      await ffmpeg.load({
+        classWorkerURL: await toBlobURL(
+  'https://cdnjs.cloudflare.com/ajax/libs/ffmpeg/0.12.10/umd/814.ffmpeg.js',
+  'text/javascript'
+),
+        coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'),
+        wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm')
+      });
+
+      ffmpegReady = true;
+      status.textContent = 'FFmpeg loaded successfully!';
+    } catch (error) {
+      status.textContent = 'Loading failed: ' + error.message;
+      console.error(error);
+    }
+  });        
+          
+     
+
+      
+      
+    
+      
+      
+    
+  
+</script>
 </body>
 </html>
