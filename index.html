@@ -4,133 +4,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#090910">
+<meta name="theme-color" content="#09090f">
 <title>ERASE AI</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
- --bg:#090910;
- --panel:#12121d;
- --border:#ffffff13;
- --muted:#9292a8;
- --purple:#a78bfa;
+ --bg:#09090f;
+ --panel:#14141e;
+ --line:#ffffff16;
+ --purple:#ad91ff;
+ --muted:#9999ad;
  --white:#f7f5ff;
 }
 
 body{
  margin:0;
- padding:25px 16px 45px;
- min-height:100vh;
- background:
- radial-gradient(ellipse at 50% -10%,#30234b 0%,transparent 55%),
- var(--bg);
+ padding:20px 14px 40px;
+ background:radial-gradient(ellipse at 50% 0%,#30214b 0%,transparent 48%),var(--bg);
  color:var(--white);
  font-family:Arial,sans-serif;
 }
 
-header{
- text-align:center;
- margin:18px 0 30px;
-}
+header{text-align:center;margin:15px 0 28px}
 
 .logo{
- width:60px;height:60px;
+ width:62px;
+ height:62px;
  margin:auto;
+ border-radius:20px;
  display:grid;
  place-items:center;
- border-radius:20px;
- color:#171020;
- font-size:29px;
- background:linear-gradient(140deg,#fff,#b9a2ff);
- box-shadow:0 0 35px #a78bfa35;
+ background:#171421;
+ border:1px solid #ffffff20;
+ box-shadow:0 0 35px #9879ff55;
+ position:relative;
 }
 
-h1{
- font-size:28px;
- letter-spacing:3px;
- margin:16px 0 7px;
+.logo span{
+ font-size:43px;
+ font-weight:900;
+ line-height:1;
+ letter-spacing:-4px;
+ background:linear-gradient(135deg,#4285ff 5%,#8c72ff 35%,#e66acb 65%,#55d5e8 95%);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 8px #a78bfa70);
 }
 
-.sub{
- color:var(--muted);
- font-size:11px;
- letter-spacing:2px;
-}
-
-.container{
- max-width:650px;
- margin:auto;
-}
+h1{font-size:27px;letter-spacing:4px;margin:14px 0 6px}
+.sub{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.container{max-width:680px;margin:auto}
 
 .panel{
- background:linear-gradient(145deg,#191925,#101018);
- border:1px solid var(--border);
- border-radius:25px;
- padding:20px;
+ background:linear-gradient(145deg,#191925,#111119);
+ border:1px solid var(--line);
+ border-radius:23px;
+ padding:19px;
  margin-bottom:16px;
- box-shadow:0 15px 50px #0005;
+ box-shadow:0 15px 45px #0005;
 }
 
-.section-head{
- display:flex;
- align-items:center;
- gap:12px;
- margin-bottom:18px;
+.head{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+
+.num{
+ width:33px;height:33px;border-radius:11px;
+ display:grid;place-items:center;
+ background:#a78bfa20;color:var(--purple);
+ font-size:12px;font-weight:bold;
 }
 
-.number{
- width:32px;height:32px;
- display:grid;
- place-items:center;
- border-radius:10px;
- background:#a78bfa20;
- color:var(--purple);
- font-weight:bold;
- font-size:13px;
-}
-
-.section-title{
- font-size:14px;
- font-weight:bold;
- letter-spacing:.5px;
-}
-
-.muted{
- color:var(--muted);
- font-size:12px;
- line-height:1.8;
-}
+.heading{font-size:13px;font-weight:bold;letter-spacing:1px}
+.description{font-size:12px;color:var(--muted);line-height:1.8}
 
 .upload{
  display:block;
- padding:35px 15px;
  text-align:center;
+ padding:30px 12px;
  border:1px dashed #81739e;
- border-radius:19px;
- background:#a78bfa08;
+ border-radius:17px;
+ background:#a78bfa09;
  cursor:pointer;
- transition:.2s;
 }
 
-.upload:active{
- background:#a78bfa20;
-}
-
-.upload-icon{
- font-size:35px;
- color:var(--purple);
- margin-bottom:12px;
-}
-
-.upload strong{font-size:15px}
-
-.upload p{
- margin:10px 0 0;
- color:var(--muted);
- font-size:12px;
-}
+.upload:active{background:#a78bfa20}
+.upload-icon{font-size:32px;color:var(--purple);margin-bottom:12px}
+.upload strong{font-size:14px}
+.upload p{font-size:11px;color:var(--muted);margin:9px 0 0}
 
 .file-info{
  display:none;
@@ -139,21 +101,19 @@ h1{
  background:#a78bfa12;
  border-radius:12px;
  color:#c8b7ff;
- font-size:12px;
+ font-size:11px;
  overflow-wrap:anywhere;
 }
 
-.preview{
- display:none;
-}
+.preview{display:none}
 
 .stage{
  width:100%;
  position:relative;
  overflow:hidden;
  background:#000;
- border-radius:17px;
- border:1px solid #ffffff15;
+ border-radius:16px;
+ border:1px solid #ffffff20;
  line-height:0;
 }
 
@@ -161,105 +121,89 @@ video{
  width:100%;
  height:auto;
  display:block;
- max-height:65vh;
  background:#000;
 }
 
 .overlay{
  position:absolute;
  inset:0;
- z-index:5;
+ z-index:4;
  pointer-events:none;
  touch-action:none;
 }
 
 .overlay.active{
  pointer-events:auto;
+ touch-action:none;
 }
 
 .selection{
  position:absolute;
  border:2px solid #c5aaff;
  background:#a78bfa20;
- box-shadow:0 0 0 999px #0007;
+ box-shadow:0 0 0 999px #0008;
  display:none;
- pointer-events:none;
+ pointer-events:auto;
+ touch-action:none;
 }
 
 .selection .move-area{
  position:absolute;
- inset:15px;
- pointer-events:auto;
- touch-action:none;
+ inset:12px;
  cursor:move;
+ touch-action:none;
 }
 
 .handle{
  position:absolute;
- width:25px;
- height:25px;
+ width:27px;
+ height:27px;
  border-radius:50%;
  border:3px solid #211632;
  background:#fff;
- box-shadow:0 0 12px #a78bfa90;
- pointer-events:auto;
+ box-shadow:0 0 12px #a78bfa;
  touch-action:none;
 }
 
-.tl{left:-12px;top:-12px}
-.tr{right:-12px;top:-12px}
-.bl{left:-12px;bottom:-12px}
-.br{right:-12px;bottom:-12px}
+.tl{left:-13px;top:-13px}
+.tr{right:-13px;top:-13px}
+.bl{left:-13px;bottom:-13px}
+.br{right:-13px;bottom:-13px}
 
-.tool-row{
+.buttons{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:10px;
- margin-top:14px;
+ margin-top:15px;
 }
 
 button{
- border:1px solid #ffffff16;
- border-radius:14px;
+ border:1px solid var(--line);
+ border-radius:13px;
  padding:15px 10px;
+ color:white;
+ background:#ffffff0b;
  font-size:12px;
  font-weight:bold;
  cursor:pointer;
- color:white;
- background:#ffffff0b;
 }
 
 button:active{transform:scale(.98)}
+button:disabled{opacity:.4}
 
-button:disabled{
- opacity:.4;
- cursor:not-allowed;
-}
-
-.purple-btn{
- background:linear-gradient(120deg,#a78bfa,#8061d9);
- color:#100d19;
+.purple{
+ background:linear-gradient(120deg,#b69aff,#8061d9);
+ color:#151020;
  border:0;
 }
 
-.main-btn{
- width:100%;
- margin-top:12px;
- padding:17px;
- background:linear-gradient(110deg,#fff,#c8b9ed);
+.white{
+ background:linear-gradient(120deg,#fff,#c8b9ed);
  color:#171020;
- font-size:14px;
  border:0;
 }
 
-.status{
- text-align:center;
- color:#c3aaff;
- font-size:12px;
- line-height:1.7;
- margin-top:14px;
- overflow-wrap:anywhere;
-}
+.full{width:100%;margin-top:12px}
 
 .tip{
  margin-top:14px;
@@ -268,42 +212,99 @@ button:disabled{
  border-radius:13px;
  background:#a78bfa0b;
  color:#c3b4e8;
- font-size:12px;
+ font-size:11px;
  line-height:1.9;
+}
+
+.status{
+ text-align:center;
+ color:#c3aaff;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:13px;
+ overflow-wrap:anywhere;
+}
+
+.player-screen{
+ background:#09090f;
+ border:1px solid #ffffff12;
+ border-radius:16px;
+ padding:16px;
+}
+
+.player-title{
+ font-size:11px;
+ color:var(--muted);
+ letter-spacing:2px;
+ margin-bottom:15px;
+}
+
+.play-button{
+ width:54px;
+ height:54px;
+ border-radius:50%;
+ background:linear-gradient(140deg,#b69aff,#8061d9);
+ color:#171020;
+ font-size:20px;
+ border:0;
+ display:grid;
+ place-items:center;
+ padding:0;
+}
+
+.player-controls{display:flex;align-items:center;gap:14px}
+.timeline{flex:1;min-width:0}
+
+input[type=range]{
+ width:100%;
+ accent-color:#ad91ff;
+}
+
+.time-row{
+ display:flex;
+ justify-content:space-between;
+ color:#9999ad;
+ font-size:10px;
+ margin-top:8px;
+}
+
+.player-note{
+ font-size:10px;
+ color:#77778b;
+ margin-top:13px;
+ line-height:1.7;
 }
 
 footer{
  text-align:center;
  color:#666;
- font-size:10px;
- letter-spacing:1.5px;
+ font-size:9px;
+ letter-spacing:2px;
  margin-top:25px;
 }
 
 @media(max-width:420px){
- body{padding:18px 12px 35px}
- .panel{padding:16px}
- .handle{width:28px;height:28px}
+ body{padding:15px 11px 30px}
+ .panel{padding:15px}
+ .handle{width:29px;height:29px}
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">✦</div>
+ <div class="logo"><span>H</span></div>
  <h1>ERASE AI</h1>
  <div class="sub">SMART VIDEO RESTORATION</div>
 </header>
 
-<div class="container">
+<main class="container">
 
  <section class="panel">
-
-  <div class="section-head">
-   <div class="number">01</div>
-   <div class="section-title">IMPORT VIDEO</div>
+  <div class="head">
+   <div class="num">01</div>
+   <div class="heading">IMPORT VIDEO</div>
   </div>
 
   <label class="upload" for="videoInput">
@@ -312,107 +313,129 @@ footer{
    <p>MP4 · MOV · WEBM</p>
   </label>
 
-  <input id="videoInput" type="file"
-   accept="video/*" hidden>
-
+  <input id="videoInput" type="file" accept="video/*" hidden>
   <div class="file-info" id="fileInfo"></div>
-
  </section>
 
  <section class="panel preview" id="preview">
 
-  <div class="section-head">
-   <div class="number">02</div>
-   <div class="section-title">WATERMARK DETECTION</div>
+  <div class="head">
+   <div class="num">02</div>
+   <div class="heading">WATERMARK SELECTION</div>
   </div>
 
-  <div class="stage" id="stage">
+  <p class="description">
+   Select the watermark area directly on the video.
+   The player controls are kept separate below.
+  </p>
 
-   <video id="video" controls playsinline></video>
+  <div class="stage" id="stage">
+   <video id="video" playsinline preload="metadata"></video>
 
    <div class="overlay" id="overlay">
-
     <div class="selection" id="selection">
-
      <div class="move-area" data-action="move"></div>
-
      <div class="handle tl" data-action="tl"></div>
      <div class="handle tr" data-action="tr"></div>
      <div class="handle bl" data-action="bl"></div>
      <div class="handle br" data-action="br"></div>
-
     </div>
-
    </div>
   </div>
 
   <div class="tip">
    <b>HOW TO SELECT</b><br>
    1. Press START SELECTION.<br>
-   2. Drag your finger across the video.<br>
-   3. Drag the center to move the box.<br>
-   4. Drag the four corners to resize it.
+   2. Drag on the video to draw a rectangle.<br>
+   3. Drag inside the rectangle to move it.<br>
+   4. Drag the corner handles to resize it.
   </div>
 
-  <div class="tool-row">
-   <button class="purple-btn" id="startBtn">
-    START SELECTION
-   </button>
-
-   <button id="resetBtn">
-    RESET AREA ↺
-   </button>
+  <div class="buttons">
+   <button class="purple" id="startBtn">START SELECTION</button>
+   <button id="resetBtn">RESET AREA ↺</button>
   </div>
 
-  <button class="main-btn" id="finishBtn" style="display:none">
+  <button class="white full" id="finishBtn" style="display:none">
    FINISH SELECTION ✓
   </button>
 
-  <button class="main-btn" id="processBtn">
-   CONTINUE →
+  <button class="white full" id="processBtn">
+   SAVE SELECTED AREA →
   </button>
 
-  <div class="status" id="status">
-   Waiting for selection.
-  </div>
-
+  <div class="status" id="status">Waiting for video.</div>
  </section>
 
-</div>
+ <section class="panel preview" id="playerPanel">
+
+  <div class="head">
+   <div class="num">03</div>
+   <div class="heading">VIDEO PLAYER</div>
+  </div>
+
+  <div class="player-screen">
+   <div class="player-title">PLAYBACK CONTROLS</div>
+
+   <div class="player-controls">
+    <button class="play-button" id="playBtn" aria-label="Play">▶</button>
+
+    <div class="timeline">
+     <input type="range" id="progress" min="0" max="100" value="0">
+     <div class="time-row">
+      <span id="currentTime">00:00</span>
+      <span id="totalTime">00:00</span>
+     </div>
+    </div>
+   </div>
+
+   <div class="player-note">
+    Playback is controlled here. The selection screen stays free of playback buttons.
+   </div>
+  </div>
+ </section>
+
+</main>
 
 <footer>ERASE AI · PRIVATE VIDEO WORKSPACE</footer>
 
 <script>
+const input = document.getElementById('videoInput');
+const video = document.getElementById('video');
+const preview = document.getElementById('preview');
+const playerPanel = document.getElementById('playerPanel');
+const overlay = document.getElementById('overlay');
+const selection = document.getElementById('selection');
+const status = document.getElementById('status');
+const fileInfo = document.getElementById('fileInfo');
 
-const input=document.getElementById('videoInput');
-const video=document.getElementById('video');
-const preview=document.getElementById('preview');
-const stage=document.getElementById('stage');
-const overlay=document.getElementById('overlay');
-const selection=document.getElementById('selection');
-const status=document.getElementById('status');
-const fileInfo=document.getElementById('fileInfo');
+const startBtn = document.getElementById('startBtn');
+const resetBtn = document.getElementById('resetBtn');
+const finishBtn = document.getElementById('finishBtn');
+const processBtn = document.getElementById('processBtn');
 
-const startBtn=document.getElementById('startBtn');
-const resetBtn=document.getElementById('resetBtn');
-const finishBtn=document.getElementById('finishBtn');
-const processBtn=document.getElementById('processBtn');
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const currentTime = document.getElementById('currentTime');
+const totalTime = document.getElementById('totalTime');
 
-let videoURL=null;
-let selecting=false;
-let selected=false;
-let mode=null;
-let start={x:0,y:0};
-let initial=null;
+let videoURL = null;
+let selecting = false;
+let selected = false;
+let mode = null;
+let start = {x:0,y:0};
+let initial = null;
+let rect = {x:.2,y:.2,w:.4,h:.3};
 
-let rect={x:0.2,y:0.2,w:0.4,h:0.3};
-
-function getBounds(){
- return overlay.getBoundingClientRect();
+function formatTime(seconds){
+ if(!Number.isFinite(seconds)) return '00:00';
+ const m = Math.floor(seconds/60);
+ const s = Math.floor(seconds%60);
+ return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-function point(e){
- const r=getBounds();
+function getPoint(e){
+ const r = overlay.getBoundingClientRect();
  return {
   x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
   y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))
@@ -420,242 +443,198 @@ function point(e){
 }
 
 function drawBox(){
- selection.style.display=selected?'block':'none';
- selection.style.left=(rect.x*100)+'%';
- selection.style.top=(rect.y*100)+'%';
- selection.style.width=(rect.w*100)+'%';
- selection.style.height=(rect.h*100)+'%';
+ selection.style.display = selected ? 'block' : 'none';
+ selection.style.left = (rect.x*100)+'%';
+ selection.style.top = (rect.y*100)+'%';
+ selection.style.width = (rect.w*100)+'%';
+ selection.style.height = (rect.h*100)+'%';
 }
 
 function activate(){
- selecting=true;
+ selecting = true;
  overlay.classList.add('active');
- startBtn.style.display='none';
- finishBtn.style.display='block';
+ startBtn.style.display = 'none';
+ finishBtn.style.display = 'block';
  video.pause();
- status.textContent='Drag your finger on the video to draw.';
+ status.textContent = 'Drag on the video to draw your selection.';
 }
 
 function finish(){
- selecting=false;
- mode=null;
+ selecting = false;
+ mode = null;
  overlay.classList.remove('active');
- startBtn.style.display='block';
- finishBtn.style.display='none';
- status.textContent=selected?'Selection completed.':'No selection made.';
+ startBtn.style.display = 'block';
+ finishBtn.style.display = 'none';
+ status.textContent = selected ? 'Selection completed.' : 'No selection made.';
 }
 
 input.addEventListener('change',()=>{
-
- const file=input.files[0];
- if(!file)return;
+ const file = input.files[0];
+ if(!file) return;
 
  if(!file.type.startsWith('video/')){
-  status.textContent='Invalid video format.';
+  status.textContent = 'Invalid video format.';
   return;
  }
 
- if(videoURL)URL.revokeObjectURL(videoURL);
+ if(videoURL) URL.revokeObjectURL(videoURL);
 
  video.pause();
- video.src='';
+ video.removeAttribute('src');
+ video.load();
 
- videoURL=URL.createObjectURL(file);
- video.src=videoURL;
+ videoURL = URL.createObjectURL(file);
+ video.src = videoURL;
 
- preview.style.display='block';
+ preview.style.display = 'block';
+ playerPanel.style.display = 'block';
 
- fileInfo.style.display='block';
- fileInfo.textContent='VIDEO: '+file.name;
+ fileInfo.style.display = 'block';
+ fileInfo.textContent = 'VIDEO: '+file.name;
 
- rect={x:0.2,y:0.2,w:0.4,h:0.3};
- selected=false;
- selecting=false;
- mode=null;
+ rect = {x:.2,y:.2,w:.4,h:.3};
+ selected = false;
+ selecting = false;
+ mode = null;
 
  drawBox();
-
  overlay.classList.remove('active');
- startBtn.style.display='block';
- finishBtn.style.display='none';
+ startBtn.style.display = 'block';
+ finishBtn.style.display = 'none';
+ playBtn.textContent = '▶';
+ progress.value = 0;
+ currentTime.textContent = '00:00';
+ totalTime.textContent = '00:00';
 
- status.textContent='Loading video...';
-
- video.onloadedmetadata=()=>{
-  status.textContent='Video ready. Start selecting.';
- };
-
- video.onerror=()=>{
-  status.textContent='Unable to play this video. Try MP4.';
- };
-
+ status.textContent = 'Loading video...';
 });
 
-startBtn.onclick=()=>{
+video.addEventListener('loadedmetadata',()=>{
+ totalTime.textContent = formatTime(video.duration);
+ status.textContent = 'Video ready. Start selecting.';
+});
 
+video.addEventListener('error',()=>{
+ status.textContent = 'Unable to load this video. Try another format.';
+});
+
+startBtn.onclick = ()=>{
  if(!video.videoWidth){
-  status.textContent='Import a video first.';
+  status.textContent = 'Import a video first.';
   return;
  }
-
  activate();
-
 };
 
-finishBtn.onclick=finish;
+finishBtn.onclick = finish;
 
-resetBtn.onclick=()=>{
-
- rect={x:0.2,y:0.2,w:0.4,h:0.3};
- selected=false;
- mode=null;
-
+resetBtn.onclick = ()=>{
+ rect = {x:.2,y:.2,w:.4,h:.3};
+ selected = false;
+ mode = null;
  drawBox();
-
- status.textContent='Selection reset. Draw a new area.';
-
- if(!selecting)activate();
-
+ status.textContent = 'Area reset. Draw a new selection.';
+ if(!selecting) activate();
 };
 
 overlay.addEventListener('pointerdown',e=>{
-
- if(!selecting)return;
-
+ if(!selecting) return;
  e.preventDefault();
 
- const p=point(e);
- const action=e.target.dataset.action;
+ const p = getPoint(e);
+ const action = e.target.dataset.action;
 
- if(action==='move' || action==='tl' ||
-    action==='tr' || action==='bl' || action==='br'){
-
-  mode=action;
-  initial={...rect};
-  start=p;
-
+ if(['move','tl','tr','bl','br'].includes(action)){
+  mode = action;
+  initial = {...rect};
+  start = p;
  }else{
-
-  mode='draw';
-  selected=true;
-
-  start=p;
-
-  rect={
-   x:p.x,
-   y:p.y,
-   w:0,
-   h:0
-  };
-
+  mode = 'draw';
+  selected = true;
+  start = p;
+  rect = {x:p.x,y:p.y,w:0,h:0};
  }
 
- try{
-  overlay.setPointerCapture(e.pointerId);
- }catch(err){}
-
+ try{overlay.setPointerCapture(e.pointerId)}catch(err){}
  drawBox();
-
 });
 
 overlay.addEventListener('pointermove',e=>{
-
- if(!selecting || !mode)return;
-
+ if(!selecting || !mode) return;
  e.preventDefault();
 
- const p=point(e);
+ const p = getPoint(e);
+ const dx = p.x-start.x;
+ const dy = p.y-start.y;
 
- const dx=p.x-start.x;
- const dy=p.y-start.y;
-
- if(mode==='draw'){
-
-  rect.x=Math.min(start.x,p.x);
-  rect.y=Math.min(start.y,p.y);
-  rect.w=Math.abs(dx);
-  rect.h=Math.abs(dy);
-
+ if(mode === 'draw'){
+  rect.x = Math.min(start.x,p.x);
+  rect.y = Math.min(start.y,p.y);
+  rect.w = Math.abs(dx);
+  rect.h = Math.abs(dy);
  }
 
- if(mode==='move'){
-
-  rect.x=Math.max(0,Math.min(1-initial.w,initial.x+dx));
-  rect.y=Math.max(0,Math.min(1-initial.h,initial.y+dy));
-
+ if(mode === 'move'){
+  rect.x = Math.max(0,Math.min(1-initial.w,initial.x+dx));
+  rect.y = Math.max(0,Math.min(1-initial.h,initial.y+dy));
  }
 
- if(mode==='br'){
-
-  rect.w=Math.max(0,Math.min(1-initial.x,initial.w+dx));
-  rect.h=Math.max(0,Math.min(1-initial.y,initial.h+dy));
-
+ if(mode === 'br'){
+  rect.w = Math.max(.005,Math.min(1-initial.x,initial.w+dx));
+  rect.h = Math.max(.005,Math.min(1-initial.y,initial.h+dy));
  }
 
- if(mode==='tl'){
-
-  const right=initial.x+initial.w;
-  const bottom=initial.y+initial.h;
-
-  rect.x=Math.max(0,Math.min(right-0.01,initial.x+dx));
-  rect.y=Math.max(0,Math.min(bottom-0.01,initial.y+dy));
-
-  rect.w=right-rect.x;
-  rect.h=bottom-rect.y;
-
+ if(mode === 'tl'){
+  const right = initial.x+initial.w;
+  const bottom = initial.y+initial.h;
+  rect.x = Math.max(0,Math.min(right-.005,initial.x+dx));
+  rect.y = Math.max(0,Math.min(bottom-.005,initial.y+dy));
+  rect.w = right-rect.x;
+  rect.h = bottom-rect.y;
  }
 
- if(mode==='tr'){
-
-  const bottom=initial.y+initial.h;
-
-  rect.y=Math.max(0,Math.min(bottom-0.01,initial.y+dy));
-  rect.w=Math.max(0,Math.min(1-initial.x,initial.w+dx));
-  rect.h=bottom-rect.y;
-
+ if(mode === 'tr'){
+  const bottom = initial.y+initial.h;
+  rect.y = Math.max(0,Math.min(bottom-.005,initial.y+dy));
+  rect.w = Math.max(.005,Math.min(1-initial.x,initial.w+dx));
+  rect.h = bottom-rect.y;
  }
 
- if(mode==='bl'){
-
-  const right=initial.x+initial.w;
-
-  rect.x=Math.max(0,Math.min(right-0.01,initial.x+dx));
-  rect.w=right-rect.x;
-
-  rect.h=Math.max(0,Math.min(1-initial.y,initial.h+dy));
-
+ if(mode === 'bl'){
+  const right = initial.x+initial.w;
+  rect.x = Math.max(0,Math.min(right-.005,initial.x+dx));
+  rect.w = right-rect.x;
+  rect.h = Math.max(.005,Math.min(1-initial.y,initial.h+dy));
  }
 
  drawBox();
-
 });
 
-function stop(e){
- if(!mode)return;
- mode=null;
+function stopPointer(){
+ if(!mode) return;
+ mode = null;
 }
 
-overlay.addEventListener('pointerup',stop);
-overlay.addEventListener('pointercancel',stop);
+overlay.addEventListener('pointerup',stopPointer);
+overlay.addEventListener('pointercancel',stopPointer);
 
-processBtn.onclick=()=>{
-
+processBtn.onclick = ()=>{
  if(!video.videoWidth){
-  status.textContent='Please import a video.';
+  status.textContent = 'Please import a video.';
   return;
  }
 
  if(selecting){
-  status.textContent='Finish selection first.';
+  status.textContent = 'Finish selection first.';
   return;
  }
 
- if(!selected || rect.w<0.01 || rect.h<0.01){
-  status.textContent='Please select a valid area.';
+ if(!selected || rect.w<.01 || rect.h<.01){
+  status.textContent = 'Please select a valid area.';
   return;
  }
 
- const data={
+ const data = {
   x:rect.x,
   y:rect.y,
   width:rect.w,
@@ -663,15 +642,42 @@ processBtn.onclick=()=>{
  };
 
  sessionStorage.setItem('watermarkArea',JSON.stringify(data));
-
- status.textContent='Area saved. Video processing is not connected yet.';
-
+ status.textContent = 'Selection saved. Video removal processing is not connected yet.';
 };
 
-window.addEventListener('beforeunload',()=>{
- if(videoURL)URL.revokeObjectURL(videoURL);
+playBtn.onclick = async ()=>{
+ if(video.paused){
+  try{
+   await video.play();
+   playBtn.textContent = 'Ⅱ';
+  }catch(e){
+   status.textContent = 'Unable to play this video.';
+  }
+ }else{
+  video.pause();
+  playBtn.textContent = '▶';
+ }
+};
+
+video.addEventListener('play',()=>playBtn.textContent='Ⅱ');
+video.addEventListener('pause',()=>playBtn.textContent='▶');
+
+video.addEventListener('timeupdate',()=>{
+ if(video.duration){
+  progress.value = (video.currentTime/video.duration)*100;
+ }
+ currentTime.textContent = formatTime(video.currentTime);
 });
 
+progress.addEventListener('input',()=>{
+ if(video.duration){
+  video.currentTime = (progress.value/100)*video.duration;
+ }
+});
+
+window.addEventListener('beforeunload',()=>{
+ if(videoURL) URL.revokeObjectURL(videoURL);
+});
 </script>
 
 </body>
