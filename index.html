@@ -277,10 +277,28 @@ input[type=range]{
 
 footer{
  text-align:center;
- color:#666;
+ color:#777;
  font-size:9px;
  letter-spacing:2px;
- margin-top:25px;
+ margin-top:30px;
+ line-height:2.2;
+}
+
+footer .credit{
+ display:block;
+ color:#c4aaff;
+ font-size:11px;
+ letter-spacing:1.5px;
+ font-weight:bold;
+ margin-top:10px;
+}
+
+footer .copyright{
+ display:block;
+ color:#77778b;
+ font-size:9px;
+ letter-spacing:1px;
+ margin-top:4px;
 }
 
 @media(max-width:420px){
@@ -397,7 +415,11 @@ footer{
 
 </main>
 
-<footer>ERASE AI · PRIVATE VIDEO WORKSPACE</footer>
+<footer>
+ ERASE AI · PRIVATE VIDEO WORKSPACE
+ <span class="credit">MADE SOLELY BY QTXEE</span>
+ <span class="copyright">© 2026 QTXEE · ALL RIGHTS RESERVED</span>
+</footer>
 
 <script>
 const input = document.getElementById('videoInput');
