@@ -1,0 +1,14 @@
+
+uploads/
+results/
+weights/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
