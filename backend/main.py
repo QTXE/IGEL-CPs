@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 import shutil
 import uuid
-
+from backend.mask import create_mask_video
 app = FastAPI(title="AI Video Restoration API")
 
 app.add_middleware(
