@@ -27,7 +27,41 @@ def home():
         "model": "DiffuEraser",
         "model_ready": False
     }
+@app.post("/mask/{filename}")
+def generate_mask(
+    filename: str,
+    x: float,
+    y: float,
+    width: float,
+    height: float
+):
+    if any(v < 0 or v > 1 for v in (x, y, width, height)):
+        raise HTTPException(400, "Invalid coordinates")
 
+    if width <= 0 or height <= 0 or x + width > 1 or y + height > 1:
+        raise HTTPException(400, "Invalid mask area")
+
+    source = (UPLOAD_DIR / filename).resolve()
+
+    if source.parent != UPLOAD_DIR.resolve() or not source.is_file():
+        raise HTTPException(404, "Video not found")
+
+    mask_name = f"{source.stem}_mask.mp4"
+    mask_path = UPLOAD_DIR / mask_name
+
+    try:
+        metadata = create_mask_video(
+            str(source), str(mask_path),
+            x, y, width, height
+        )
+    except Exception as exc:
+        raise HTTPException(500, str(exc))
+
+    return {
+        "status": "mask_created",
+        "mask_filename": mask_name,
+        "metadata": metadata
+    }
 @app.post("/upload")
 async def upload_video(file: UploadFile = File(...)):
     if not file.filename:
