@@ -3,18 +3,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090d">
-<title>Erase AI</title>
+<title>ERASE AI</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#08090d;color:#fff;
- font-family:Arial,sans-serif;min-height:100vh;
+ margin:0;
+ background:#08090d;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
  padding:25px 18px 40px;
- background-image:radial-gradient(ellipse at 50% 0%,#29243c 0%,#08090d 55%);
+ background-image:radial-gradient(ellipse at 50% 0%,#29243c,#08090d 55%);
 }
+
 header{text-align:center;margin:25px 0 35px}
+
 .logo{
  width:58px;height:58px;border-radius:20px;
  display:grid;place-items:center;margin:auto;
@@ -22,53 +29,123 @@ header{text-align:center;margin:25px 0 35px}
  color:#111;font-size:27px;font-weight:bold;
  box-shadow:0 0 35px #ffffff25;
 }
+
 h1{font-size:27px;letter-spacing:1px;margin:17px 0 8px}
 .sub{color:#92929e;font-size:13px}
+
 .panel{
- background:#ffffff0b;border:1px solid #ffffff19;
- border-radius:25px;padding:20px;
+ background:#ffffff0b;
+ border:1px solid #ffffff19;
+ border-radius:25px;
+ padding:20px;
  backdrop-filter:blur(25px);
  box-shadow:0 15px 50px #0005;
 }
+
 .label{font-size:14px;font-weight:bold;margin-bottom:15px}
+
 .upload{
- border:1px dashed #777586;border-radius:20px;
- padding:30px 15px;text-align:center;
- background:#ffffff05;cursor:pointer;
-}
-.upload .symbol{font-size:35px;margin-bottom:12px}
-.upload p{color:#aaa;font-size:13px}
-button{
- width:100%;border:0;border-radius:15px;
- padding:16px;font-weight:bold;font-size:14px;
+ display:block;
+ border:1px dashed #777586;
+ border-radius:20px;
+ padding:30px 15px;
+ text-align:center;
+ background:#ffffff05;
  cursor:pointer;
 }
+
+.upload .symbol{font-size:35px;margin-bottom:12px}
+.upload p{color:#aaa;font-size:13px}
+
+button{
+ width:100%;
+ border:0;
+ border-radius:15px;
+ padding:16px;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+}
+
 .primary{
  background:linear-gradient(110deg,#fff,#c8c4d5);
- color:#111;margin-top:18px;
+ color:#111;
+ margin-top:18px;
 }
+
 .secondary{
- background:#ffffff12;color:white;
- border:1px solid #ffffff20;margin-top:12px;
+ background:#ffffff12;
+ color:white;
+ border:1px solid #ffffff20;
+ margin-top:12px;
 }
-video{width:100%;border-radius:16px;background:#000;display:block}
+
 .preview{display:none;margin-top:20px}
-.stage{position:relative;touch-action:none;margin-top:12px}
+
+.stage{
+ position:relative;
+ width:100%;
+ margin-top:12px;
+ overflow:hidden;
+ border-radius:16px;
+ background:#000;
+}
+
+video{
+ width:100%;
+ height:auto;
+ display:block;
+ background:#000;
+}
+
 #selection{
- position:absolute;border:2px solid #fff;
- background:#ffffff15;box-shadow:0 0 0 999px #0005;
- left:25%;top:25%;width:40%;height:25%;
- display:none;touch-action:none;
+ position:absolute;
+ border:2px solid white;
+ background:#ffffff20;
+ box-shadow:0 0 0 999px #0005;
+ display:none;
+ touch-action:none;
+ cursor:move;
+ min-width:5px;
+ min-height:5px;
 }
+
 #selection:after{
- content:"";position:absolute;right:-7px;bottom:-7px;
- width:14px;height:14px;background:white;border-radius:50%;
+ content:"";
+ position:absolute;
+ right:-7px;
+ bottom:-7px;
+ width:14px;
+ height:14px;
+ background:white;
+ border-radius:50%;
 }
-.hint{font-size:12px;color:#aaa;line-height:1.8;margin-top:15px}
-.status{color:#b9a9ff;font-size:12px;margin-top:15px;text-align:center}
-footer{text-align:center;color:#666;font-size:11px;margin-top:28px}
+
+.hint{
+ font-size:12px;
+ color:#aaa;
+ line-height:1.8;
+ margin-top:15px;
+}
+
+.status{
+ color:#b9a9ff;
+ font-size:12px;
+ margin-top:15px;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+
+footer{
+ text-align:center;
+ color:#666;
+ font-size:11px;
+ margin-top:28px;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
@@ -78,6 +155,7 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:28px}
 </header>
 
 <main class="panel">
+
  <div class="label">01 — SELECT VIDEO</div>
 
  <label class="upload" for="videoInput">
@@ -85,182 +163,258 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:28px}
   <strong>Choose a video</strong>
   <p>MP4 · MOV · WEBM</p>
  </label>
- <input id="videoInput" type="file" accept="video/*" hidden>
+
+ <input
+  id="videoInput"
+  type="file"
+  accept="video/mp4,video/webm,video/quicktime,video/*"
+  hidden
+ >
 
  <section class="preview" id="preview">
-  <div class="label" style="margin-top:22px">02 — SELECT WATERMARK</div>
+
+  <div class="label" style="margin-top:22px">
+   02 — SELECT WATERMARK
+  </div>
+
   <div class="stage" id="stage">
-   <video id="video" controls playsinline></video>
+
+   <video id="video" controls playsinline preload="metadata"></video>
+
    <div id="selection"></div>
+
   </div>
+
   <div class="hint">
-   Drag on the video to select the watermark area.
-   You can move and resize the selection.
+   First press SELECT WATERMARK AREA.
+   Then drag on the video to mark the watermark.
+   You can move the selected area.
   </div>
-  <button class="secondary" id="selectBtn">SELECT WATERMARK AREA</button>
-  <button class="primary" id="processBtn">CONTINUE →</button>
+
+  <button class="secondary" id="selectBtn">
+   SELECT WATERMARK AREA
+  </button>
+
+  <button class="primary" id="processBtn">
+   CONTINUE →
+  </button>
+
   <div class="status" id="status"></div>
+
  </section>
+
 </main>
 
 <footer>ERASE AI · SMART VIDEO RESTORATION</footer>
 
 <script>
-const input=document.getElementById('videoInput');
-const video=document.getElementById('video');
-const preview=document.getElementById('preview');
-const stage=document.getElementById('stage');
-const selection=document.getElementById('selection');
-const status=document.getElementById('status');
 
-let videoURL=null;
-let drawing=false;
-let moving=false;
-let startX=0,startY=0;
-let original=null;
+const input = document.getElementById('videoInput');
+const video = document.getElementById('video');
+const preview = document.getElementById('preview');
+const stage = document.getElementById('stage');
+const selection = document.getElementById('selection');
+const status = document.getElementById('status');
 
-input.addEventListener('change',()=>{
- const file=input.files[0];
- if(!file)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(file);
- video.src=videoURL;
- preview.style.display='block';
- selection.style.display='none';
- status.textContent='Video loaded successfully.';
+let videoURL = null;
+let selecting = false;
+let drawing = false;
+let moving = false;
+let startX = 0;
+let startY = 0;
+let original = null;
+
+input.addEventListener('change', () => {
+
+ const file = input.files[0];
+
+ if (!file) return;
+
+ if (!file.type.startsWith('video/')) {
+  status.textContent = 'Please select a valid video.';
+  return;
+ }
+
+ if (videoURL) {
+  URL.revokeObjectURL(videoURL);
+ }
+
+ videoURL = URL.createObjectURL(file);
+
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+
+ video.src = videoURL;
+
+ preview.style.display = 'block';
+ selection.style.display = 'none';
+ selecting = false;
+
+ status.textContent = 'Loading video...';
+
+ video.onloadedmetadata = () => {
+  status.textContent = 'Video loaded successfully.';
+ };
+
+ video.onerror = () => {
+  status.textContent = 'Cannot play this video format. Try MP4.';
+ };
+
 });
 
-function point(e){
- const r=stage.getBoundingClientRect();
+function point(e) {
+
+ const r = video.getBoundingClientRect();
+
  return {
-  x:Math.max(0,Math.min(e.clientX-r.left,r.width)),
-  y:Math.max(0,Math.min(e.clientY-r.top,r.height))
+  x: Math.max(0, Math.min(e.clientX-r.left, r.width)),
+  y: Math.max(0, Math.min(e.clientY-r.top, r.height)),
+  width: r.width,
+  height: r.height
  };
+
 }
 
-document.getElementById('selectBtn').onclick=()=>{
- if(!video.src){return}
- selection.style.display='block';
- status.textContent='Drag on the video to mark the watermark.';
+document.getElementById('selectBtn').onclick = () => {
+
+ if (!video.src || !video.videoWidth) {
+  status.textContent = 'Please load a video first.';
+  return;
+ }
+
+ selecting = true;
+ selection.style.display = 'none';
+
+ status.textContent = 'Drag on the video to select the watermark.';
+
 };
 
-selection.addEventListener('pointerdown',e=>{
- moving=true;
- startX=e.clientX;
- startY=e.clientY;
- original={
-  left:selection.offsetLeft,
-  top:selection.offsetTop
- };
- selection.setPointerCapture(e.pointerId);
+stage.addEventListener('pointerdown', e => {
+
+ if (!selecting || moving) return;
+ if (e.target === selection) return;
+ if (e.target !== video) return;
+
+ e.preventDefault();
+
+ const p = point(e);
+
+ drawing = true;
+
+ startX = p.x;
+ startY = p.y;
+
+ selection.style.left = startX + 'px';
+ selection.style.top = startY + 'px';
+ selection.style.width = '1px';
+ selection.style.height = '1px';
+ selection.style.display = 'block';
+
+ stage.setPointerCapture(e.pointerId);
+
+});
+
+stage.addEventListener('pointermove', e => {
+
+ if (!drawing) return;
+
+ const p = point(e);
+
+ selection.style.left = Math.min(startX,p.x) + 'px';
+ selection.style.top = Math.min(startY,p.y) + 'px';
+
+ selection.style.width = Math.abs(p.x-startX) + 'px';
+ selection.style.height = Math.abs(p.y-startY) + 'px';
+
+});
+
+stage.addEventListener('pointerup', () => {
+ drawing = false;
+});
+
+stage.addEventListener('pointercancel', () => {
+ drawing = false;
+});
+
+selection.addEventListener('pointerdown', e => {
+
+ if (drawing) return;
+
+ moving = true;
+
+ e.preventDefault();
  e.stopPropagation();
-});
 
-selection.addEventListener('pointermove',e=>{
- if(!moving)return;
- const r=stage.getBoundingClientRect();
- let dx=e.clientX-startX,dy=e.clientY-startY;
- selection.style.left=Math.max(0,Math.min(r.width-selection.offsetWidth,original.left+dx))+'px';
- selection.style.top=Math.max(0,Math.min(r.height-selection.offsetHeight,original.top+dy))+'px';
-});
+ startX = e.clientX;
+ startY = e.clientY;
 
-selection.addEventListener('pointerup',()=>moving=false);
-
-stage.addEventListener('pointerdown',e=>{
- if(selection.style.display==='none'||moving)return;
- if(e.target===selection)return;
- drawing=true;
- const p=point(e);
- startX=p.x;startY=p.y;
- selection.style.left=startX+'px';
- selection.style.top=startY+'px';
- selection.style.width='1px';
- selection.style.height='1px';
- selection.setPointerCapture(e.pointerId);
-});
-
-stage.addEventListener('pointermove',e=>{
- if(!drawing)return;
- const p=point(e);
- selection.style.left=Math.min(startX,p.x)+'px';
- selection.style.top=Math.min(startY,p.y)+'px';
- selection.style.width=Math.abs(p.x-startX)+'px';
- selection.style.height=Math.abs(p.y-startY)+'px';
-});
-
-stage.addEventListener('pointerup',()=>drawing=false);
-stage.addEventListener('pointercancel',()=>drawing=false);
-
-document.getElementById('processBtn').onclick=()=>{
- if(!video.src){
-  status.textContent='Please select a video first.';
-  return;
- }
- if(selection.style.display==='none'){
-  status.textContent='Please select the watermark area.';
-  return;
- }
- const r=stage.getBoundingClientRect();
- const data={
-  x:selection.offsetLeft/r.width,
-  y:selection.offsetTop/r.height,
-  width:selection.offsetWidth/r.width,
-  height:selection.offsetHeight/r.height
+ original = {
+  left: selection.offsetLeft,
+  top: selection.offsetTop
  };
+
+ selection.setPointerCapture(e.pointerId);
+
+});
+
+selection.addEventListener('pointermove', e => {
+
+ if (!moving) return;
+
+ const r = video.getBoundingClientRect();
+
+ const dx = e.clientX-startX;
+ const dy = e.clientY-startY;
+
+ selection.style.left =
+  Math.max(0,Math.min(r.width-selection.offsetWidth,original.left+dx))+'px';
+
+ selection.style.top =
+  Math.max(0,Math.min(r.height-selection.offsetHeight,original.top+dy))+'px';
+
+});
+
+selection.addEventListener('pointerup', () => {
+ moving = false;
+});
+
+selection.addEventListener('pointercancel', () => {
+ moving = false;
+});
+
+document.getElementById('processBtn').onclick = () => {
+
+ if (!video.videoWidth) {
+  status.textContent = 'Please select a video first.';
+  return;
+ }
+
+ if (selection.style.display === 'none') {
+  status.textContent = 'Please select the watermark area.';
+  return;
+ }
+
+ const r = video.getBoundingClientRect();
+
+ const data = {
+  x: selection.offsetLeft/r.width,
+  y: selection.offsetTop/r.height,
+  width: selection.offsetWidth/r.width,
+  height: selection.offsetHeight/r.height
+ };
+
  sessionStorage.setItem('watermarkArea',JSON.stringify(data));
- status.textContent='Area saved. AI connection is the next step.';
+
+ status.textContent = 'Area saved successfully. Video processing is not connected yet.';
+
 };
 
-<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+window.addEventListener('beforeunload', () => {
+ if (videoURL) URL.revokeObjectURL(videoURL);
+});
+
 </script>
-<script>
-const { FFmpeg } = FFmpegWASM;
-const ffmpeg = new FFmpeg();
 
-let ffmpegReady = false;
-
-async function toBlobURL(url, type) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Download failed');
-  const data = await response.arrayBuffer();
-  return URL.createObjectURL(new Blob([data], { type }));
-}
-
-document.getElementById('processBtn')
-  .addEventListener('click', async () => {
-    if (ffmpegReady) return;
-
-    try {
-      status.textContent = 'Loading FFmpeg...';
-
-      const base = 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd';
-
-      await ffmpeg.load({
-        classWorkerURL: await toBlobURL(
-  'https://cdnjs.cloudflare.com/ajax/libs/ffmpeg/0.12.10/umd/814.ffmpeg.js',
-  'text/javascript'
-),
-        coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'),
-        wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm')
-      });
-
-      ffmpegReady = true;
-      status.textContent = 'FFmpeg loaded successfully!';
-    } catch (error) {
-      status.textContent = 'Loading failed: ' + error.message;
-      console.error(error);
-    }
-  });        
-          
-     
-
-      
-      
-    
-      
-      
-    
-  
-</script>
 </body>
 </html>
